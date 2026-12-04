@@ -1,0 +1,6 @@
+* text=auto
+*.sh text eol=lf
+*.glb binary
+*.woff2 binary
+*.png binary
+prototype/character-fit/studio/vendor/** -text

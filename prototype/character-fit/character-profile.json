@@ -1,0 +1,52 @@
+{
+  "limbChains": {
+    "left": {
+      "upper": "J_Bip_L_UpperArm",
+      "lower": "J_Bip_L_LowerArm",
+      "hand": "J_Bip_L_Hand"
+    },
+    "right": {
+      "upper": "J_Bip_R_UpperArm",
+      "lower": "J_Bip_R_LowerArm",
+      "hand": "J_Bip_R_Hand"
+    }
+  },
+  "aimFrameBone": "J_Bip_C_Chest",
+  "palmFrames": {
+    "left": {
+      "index": "J_Bip_L_Index1",
+      "middle": "J_Bip_L_Middle1",
+      "little": "J_Bip_L_Little1",
+      "normalSign": 1
+    },
+    "right": {
+      "index": "J_Bip_R_Index1",
+      "middle": "J_Bip_R_Middle1",
+      "little": "J_Bip_R_Little1",
+      "normalSign": -1
+    }
+  },
+  "headContact": {
+    "anchorFromHeadInHeights": [
+      0.055,
+      0.14,
+      0.018
+    ],
+    "toleranceInHeights": 0.025,
+    "status": "provisional geometric crown anchor; requires surface and sleeve visual review"
+  },
+  "handPresets": [
+    "relaxed",
+    "open",
+    "fist",
+    "peace",
+    "point"
+  ],
+  "id": "quaternius",
+  "displayName": "Quaternius",
+  "nameLatin": "Quaternius",
+  "runtimeAsset": "models/quaternius.glb",
+  "productionRigJoints": 65,
+  "facialStatus": "unverified",
+  "sourceSha256": "83b5015017c11413b4136813af26201d653f7c1d2b2b43bc70c2076393318bc8"
+}

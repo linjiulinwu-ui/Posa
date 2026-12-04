@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fbfbfa">
+<title>posa.</title>
+<style>__STYLES__</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <button class="icon-btn" id="btn-menu" aria-label="菜单">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+    <div class="brand" aria-label="posa">posa<span class="dot">.</span></div>
+    <button class="icon-btn" id="btn-library" aria-label="收藏">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 20.2s-7.4-4.6-7.4-9.5a4.1 4.1 0 0 1 7.4-2.5 4.1 4.1 0 0 1 7.4 2.5c0 4.9-7.4 9.5-7.4 9.5z"/></svg>
+    </button>
+  </header>
+
+  <main class="stage" id="stage">
+    <canvas id="gl"></canvas>
+    <canvas id="hud"></canvas>
+    <div class="pose-chip" id="pose-chip" hidden>
+      <span class="chip-title" id="chip-title">立</span>
+      <span class="chip-sub" id="chip-sub">Stand</span>
+    </div>
+    <div class="stage-tools" id="stage-tools">
+      <button class="cam-btn" id="btn-cam-front" title="正面机位">正</button>
+      <button class="cam-btn" id="btn-cam-side" title="侧面机位">侧</button>
+      <button class="cam-btn" id="btn-cam-reset" title="默认机位">复位</button>
+    </div>
+    <button class="adjust-chip" id="adjust-chip" hidden title="清除局部调整">局部调整 0 ×</button>
+    <div class="empty-hint" id="empty-hint">
+      <p class="hint-line">说一个姿势，或挑一段动作。</p>
+      <p class="hint-sub">例如「慵懒地站着，左手扶腰，头微微低下」</p>
+    </div>
+    <div class="busy" id="busy" hidden><span class="dot1"></span><span class="dot2"></span><span class="dot3"></span></div>
+
+    <div class="motion" id="motion" hidden>
+      <button class="motion-play" id="btn-play" aria-label="播放 / 暂停">
+        <svg id="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <svg id="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" hidden><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+      </button>
+      <div class="motion-track">
+        <div class="motion-row">
+          <button class="motion-name" id="motion-name" title="打开动作库">站立</button>
+          <span class="motion-time" id="motion-time">0.0 / 0.0s</span>
+        </div>
+        <input class="motion-scrub" id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="动作时间">
+      </div>
+      <button class="motion-freeze" id="btn-freeze">定格</button>
+    </div>
+  </main>
+
+  <section class="dock">
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <form class="composer" id="composer" autocomplete="off">
+      <input id="prompt" type="text" placeholder="描述一个姿势" maxlength="140" enterkeyhint="send">
+      <button class="send" id="btn-send" type="submit" aria-label="发送">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </button>
+    </form>
+  </section>
+</div>
+
+<div class="sheet" id="sheet-menu" aria-hidden="true">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h2>菜单</h2>
+      <button class="icon-btn" data-close="menu" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="menu-list">
+        <button class="menu-row" id="btn-undo">撤销</button>
+        <button class="menu-row" id="btn-redo">重做</button>
+        <button class="menu-row" id="btn-reset">回到自然站立</button>
+        <button class="menu-row" id="btn-actions">动作库</button>
+        <button class="menu-row" id="btn-save">收藏当前姿势</button>
+        <button class="menu-row" id="btn-export">导出 PNG</button>
+        <button class="menu-row" id="btn-settings">接口设置</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-library" aria-hidden="true">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h2>收藏</h2>
+      <button class="icon-btn" data-close="library" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="library-list"></div>
+    <p class="sheet-empty" id="library-empty">还没有收藏。摆好一个姿势后点「收藏」。</p>
+    <div class="sheet-body legacy-box" id="library-legacy" hidden>
+      <h3 class="legacy-title">旧版收藏（芭蕾骨架 · 仅存档）</h3>
+      <div id="library-legacy-list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-actions" aria-hidden="true">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h2>动作库</h2>
+      <button class="icon-btn" data-close="actions" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="action-list"></div>
+    <p class="sheet-note small" id="action-count"></p>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-settings" aria-hidden="true">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h2>设置</h2>
+      <button class="icon-btn" data-close="settings" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <p class="sheet-note">接入任意 OpenAI 兼容接口，用自然语言挑动作、定位到某一帧、微调局部。不填也能用：内置的本地解析器理解常见姿势指令。</p>
+      <label class="field"><span>API Base URL</span><input id="set-base" type="url" placeholder="https://api.deepseek.com/v1" autocomplete="off"></label>
+      <label class="field"><span>模型</span><input id="set-model" type="text" placeholder="deepseek-chat" autocomplete="off"></label>
+      <label class="field"><span>API Key</span><input id="set-key" type="password" placeholder="sk-…" autocomplete="off"></label>
+      <p class="sheet-note small">密钥只保存在本机（localStorage），不会上传到除你填写的接口之外的任何地方。</p>
+      <div class="sheet-actions">
+        <button class="primary" id="btn-save-settings">保存</button>
+        <button class="ghost" id="btn-clear-settings">清除</button>
+      </div>
+      <p class="sheet-note small" id="settings-state"></p>
+      <p class="sheet-note small">导出当前姿势为 PNG：</p>
+      <button class="ghost wide" id="btn-export">导出 PNG</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>__SCRIPT__</script>
+</body>
+</html>

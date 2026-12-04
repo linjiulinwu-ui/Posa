@@ -1,0 +1,69 @@
+/* 聊天可读性与「主体存在感」状态条。
+ * 2026-11-16：真机（354×760 @3.5）反馈「字体小」「看不出她在干什么」。
+ * 这里只做**增量**：不改布局结构、不动开机动画与镜头控件。 */
+
+/* 1) 聊天正文放大：正文 13.5px → 15.5px，辅助行 12px → 13px */
+.chat .msg{font-size:15.5px;line-height:1.62;}
+.chat .msg.meta{font-size:13px;}
+
+/* 2) 聊天区高度：原来固定 118px，手机上只能看到两三行 */
+.chat:not(:empty){max-height:34vh;}
+
+.chat-fold {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  margin: 0 auto 6px;
+  padding: 0 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--ink-2);
+  font: 500 12px/1 var(--sans);
+  cursor: pointer;
+}
+.chat-fold:active { color: var(--accent); }
+.chat-fold[hidden], #chat-history[hidden],
+.chat-fold[aria-expanded="true"] [data-i18n="expandChat"],
+.chat-fold[aria-expanded="false"] [data-i18n="collapseChat"] { display: none; }
+.chat-fold[aria-expanded="false"] svg { transform: rotate(180deg); }
+
+/* 3) 主体存在感状态条：聊天框上方，轻量三段式 */
+.chat-status{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex-wrap:wrap;
+  margin:0 2px 6px;
+  font-size:11.5px;
+  line-height:1.4;
+  color:var(--ink-3);
+  opacity:.92;
+}
+.chat-status[hidden]{display:none;}
+.chat-status-step{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:2px 7px;
+  border-radius:999px;
+  background:rgba(0,0,0,.035);
+  color:var(--ink-3);
+  transition:background .2s var(--ease),color .2s var(--ease);
+}
+.chat-status-step.done{background:rgba(0,0,0,.02);color:var(--ink-3);opacity:.62;}
+.chat-status-step.on{background:rgba(0,0,0,.06);color:var(--ink-2);}
+.chat-status-step.current{
+  background:var(--accent);
+  color:#fff;
+  opacity:1;
+}
+.chat-status-arrow{opacity:.45;font-size:10px;}
+
+/* 窄屏：更紧凑一点，别把输入框挤下去 */
+@media (max-width:420px){
+  .chat .msg{font-size:16px;}
+  .chat-status{font-size:11px;}
+  .chat-status-step{padding:2px 6px;}
+}

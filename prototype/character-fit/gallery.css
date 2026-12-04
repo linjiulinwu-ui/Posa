@@ -1,0 +1,72 @@
+
+#sheet-menu .sheet-panel{padding:16px 20px max(20px,env(safe-area-inset-bottom));max-height:78dvh}
+#sheet-menu .sheet-head{padding:0 0 12px;margin:0;border-bottom:1px solid var(--line-soft)}
+#sheet-menu .sheet-body{min-height:0}
+.gallery-settings{display:flex;align-items:center;gap:14px;padding:10px 0;font-size:16px}
+.gallery-settings span{font-size:15px;color:var(--ink-3)}
+.pose-gallery{display:flex;flex-direction:column}
+.saved-pose{display:grid;grid-template-columns:108px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line-soft)}
+.saved-pose:last-child{border-bottom:0}
+.pose-thumb{display:block;width:108px;height:136px;overflow:hidden;border-radius:13px;background:var(--bg)}
+.pose-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.saved-pose-name{font-size:13px;line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere}
+.saved-pose-actions{display:flex;flex-direction:column;gap:12px}
+.saved-pose-actions button{padding:7px 9px;min-height:36px;border:1px solid var(--line);border-radius:9px;font-size:12px;white-space:nowrap}
+.saved-pose-actions button:active{background:var(--fill)}
+.pose-thumb:focus-visible,.saved-pose-actions button:focus-visible{outline:2px solid var(--ink-3);outline-offset:3px}
+@media(max-width:380px){.saved-pose{grid-template-columns:88px minmax(0,1fr) auto;gap:12px}.pose-thumb{width:88px;height:118px}}
+.field select{display:block;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit}
+.pose-rename{display:flex;flex-wrap:wrap;gap:8px}
+.pose-rename input{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;background:var(--panel);color:var(--ink)}
+.pose-rename button{padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:12px}
+#btn-idle[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.feedback-settings{border-top:1px solid var(--line-soft);margin-top:20px;padding-top:17px}
+.feedback-settings h3{font-size:14px;font-weight:500;margin:0 0 14px}
+.feedback-settings h3 span{font-size:11px;margin-left:8px;color:var(--ink-3)}
+.feedback-toggle{display:flex;align-items:center;gap:10px;font-size:13px;margin:0 0 12px}
+.feedback-toggle input{accent-color:var(--accent);width:16px;height:16px}
+.feedback-settings .ghost{padding-left:0}
+.download-notice{position:fixed;z-index:100;top:calc(env(safe-area-inset-top) + 72px);left:50%;transform:translate(-50%,-10px) scale(.97);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px);padding:13px 18px;border-radius:16px;color:var(--ink);background:#fff;box-shadow:0 5px 28px var(--shadow);border:1px solid #211e190d;font-size:13px;line-height:1.5;transition:transform .26s ease,opacity .2s ease}
+.download-notice.visible{opacity:1;transform:translate(-50%,0) scale(1)}
+.download-notice-icon{display:grid;place-items:center;flex-shrink:0;width:23px;height:23px;font-size:17px}
+.download-notice-icon svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.download-notice-icon svg circle{stroke:#d4dfd9}
+.download-notice.success .download-notice-icon{color:var(--ok)}
+.download-notice-icon svg path{stroke-dasharray:14;stroke-dashoffset:14;animation:notice-check .38s .08s ease forwards}
+.notice-spinner{border:2px solid #dedbd7;border-top-color:var(--accent);border-radius:50%;animation:notice-spin .8s linear infinite}
+@keyframes notice-check{to{stroke-dashoffset:0}}
+@keyframes notice-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.download-notice{transition:none}.download-notice-icon svg path{animation:none;stroke-dashoffset:0}.notice-spinner{animation:none}}
+
+/* ---- 思考状态行 + 取消按钮（G2）------------------------------------- */
+.chat-thinking{
+  display:flex;align-items:center;gap:9px;
+  margin:0 4px 8px;padding:7px 12px;
+  border:1px solid var(--line-soft);border-radius:14px;
+  background:var(--panel);
+  font-size:12.5px;line-height:1.4;color:var(--ink-2);
+}
+.chat-thinking[hidden]{display:none}
+.thinking-pulse{width:9px;height:9px;flex:0 0 auto;border-radius:50%;background:var(--ink-3);animation:thinking-pulse 1.15s ease-in-out infinite}
+.thinking-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thinking-cancel{flex:0 0 auto;min-height:28px;padding:4px 11px;border:1px solid var(--line);border-radius:9px;background:none;color:var(--ink-2);font:inherit;font-size:12px}
+.thinking-cancel:active{background:var(--fill)}
+.thinking-cancel:focus-visible{outline:2px solid var(--ink-3);outline-offset:2px}
+@keyframes thinking-pulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.thinking-pulse{animation:none;opacity:.7}}
+
+/* ---- 联网确认弹窗（confirm 档位）------------------------------------- */
+.confirm-bar{
+  position:fixed;z-index:120;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);
+  transform:translateX(-50%);
+  display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 28px);
+  padding:11px 14px;border-radius:15px;background:var(--panel);color:var(--ink);
+  border:1px solid var(--line);box-shadow:0 8px 30px var(--shadow);
+}
+.confirm-text{margin:0;font-size:13px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.confirm-yes,.confirm-no{flex:0 0 auto;min-height:32px;padding:5px 14px;border-radius:10px;font:inherit;font-size:13px;border:1px solid var(--line);background:none;color:var(--ink)}
+.confirm-yes{border-color:var(--accent);background:var(--accent);color:#fff}
+.confirm-yes:active{opacity:.9}
+.confirm-no:active{background:var(--fill)}
+
+/* 「表情与手型」面板已于 2026-11-11 删除，相关样式一并移除（不再有对应元素）。 */

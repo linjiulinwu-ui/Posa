@@ -1,0 +1,21 @@
+{
+  "version": "1.2.2",
+  "tarball": {
+    "shasum": "72a72ebed675fa3331718eaea8b04d437e97b383",
+    "tarball": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.2.2.tgz",
+    "fileCount": 12,
+    "integrity": "sha512-Z7BikxnTvlKgc3d/Nw+LV6B0xyAACxYeAHHUu/xUhm1SV7jlExa9M37beiF/wZFoy0H+cs1PlIT2Z4km02UEHQ==",
+    "signatures": [
+      {
+        "sig": "MEUCIQDiWJqKqfgdbA923n9ym/EVN4d3aSz5ANLbm7x4ZDM0MQIgLgVVR5o418uycE6ndVqoDH5SIo31yl6F1wlLqESBAck=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "sig": "MEYCIQC4rg0SSm6mMFMqNNvu4Ev8/f92kCKHH7S4Biw2/BLnEAIhAMbsfjw8RUx5ROayZ3db3Nnu+xrX9tCICPLfUQ+mQGti",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "unpackedSize": 31269184
+  },
+  "license": "Apache-2.0"
+}

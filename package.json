@@ -1,0 +1,20 @@
+{
+  "name": "posa-community",
+  "version": "2.85.6",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node prototype/character-fit/build.mjs",
+    "start": "node prototype/character-fit/serve.mjs",
+    "test": "node --test tests/long-session/continuity-core.test.mjs tests/e2e/ios-bridge-contract.test.mjs",
+    "test:browser": "node tests/e2e/ai-consent.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

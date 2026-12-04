@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "models": [
+    {
+      "modelId": "quaternius",
+      "displayName": "Quaternius",
+      "identity": "quaternius",
+      "role": "default",
+      "rig": "mixamo",
+      "assetVersion": "1",
+      "assetPath": "models/quaternius.glb",
+      "sha256": "83b5015017c11413b4136813af26201d653f7c1d2b2b43bc70c2076393318bc8",
+      "bytes": 2705608,
+      "ship": true
+    }
+  ]
+}

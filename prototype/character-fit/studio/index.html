@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Posa 1.4.1 · 姿态工坊</title>
+<link rel="stylesheet" href="studio.css"><body><header><a href="../index.html">← Posa</a><strong>姿态工坊 <small>1.4.1</small></strong><button id="export">导出审核记录</button></header>
+<main><section><h1>从参考图积累好姿态</h1><p>图片在本机识别。先看关键点，再看角色的正面和侧面，决定保留哪些。</p>
+<label class="upload">上传图片，可多选<input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+<label>参考来源<input id="source" placeholder="例如：闪耀暖暖 · 自己的截图"></label><label>来源链接<input id="url" type="url" placeholder="可选，便于追溯"></label>
+<label>用途<select id="rights"><option value="reference-only">个人美学参考，分发权未确认</option><option value="permitted">自有或已获授权，可随 App 分发</option></select></label>
+<p id="status" role="status">准备上传参考图。首次识别会载入本地模型。</p><canvas id="reference"></canvas>
+<p>可拖动关键点纠正遮挡、手脚位置。识别失败的图片也能人工补点。</p><button id="manual">使用人工关键点模板</button><button id="match">匹配姿势候选</button>
+<label><input id="standing" type="checkbox">只找站姿</label><label>名称<input id="name" placeholder="给这条姿态命名"></label>
+<div id="candidates"></div></section>
+<section><h2>鱼鱼预览</h2><iframe id="preview" src="../index.html" title="Posa 鱼鱼预览"></iframe>
+<div><button id="front">正面</button><button id="side">侧面</button></div>
+<label><input id="front-check" type="checkbox">我已检查正面</label><label><input id="side-check" type="checkbox">我已检查侧面</label>
+<label>结论<select id="review"><option value="needs-review">待审</option><option value="approved">保留</option><option value="rejected">淘汰</option></select></label>
+<label>备注<textarea id="notes" placeholder="重心、肩髋、手部、线条、接触或映射问题"></textarea></label>
+<button id="save">保存本机审核队列</button><button id="favorite">收藏当前姿势到 Posa</button><h2>本机队列</h2><label>导出批次<select id="export-batch"><option value="0">第 1 批</option></select></label><div id="queue"></div><p>“保留”仍需明确用途；原图不会自动进入随 App 分发的资产库。</p></section></main>
+<script type="module" src="studio.mjs"></script></body></html>

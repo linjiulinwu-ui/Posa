@@ -1,0 +1,6 @@
+{
+  "name": "posa-motion",
+  "private": true,
+  "type": "commonjs",
+  "description": "Posa 2.0 semantic motion core: rig-agnostic protocol, adapters, executor, scene state. Plain scripts for the browser build, CommonJS for offline tests."
+}
