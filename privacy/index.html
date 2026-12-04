@@ -1,40 +1,125 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Posa Privacy Policy | Posa 隐私政策</title>
-<style>
-body { color: #1f2530; background: #fbfbfc; font: 1rem/1.65 system-ui, sans-serif; margin: 0; overflow-wrap: anywhere; }
-main { max-width: 44rem; margin: auto; padding: 2rem 1.25rem 3rem; }
-nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-h1 { font-size: 2rem; line-height: 1.2; }
-h2 { font-size: 1.25rem; }
-a { color: #164c9b; }
-section + section { border-top: 1px solid #ccd3df; margin-top: 3rem; padding-top: 1rem; }
-</style>
-</head>
-<body>
-<main>
-<nav aria-label="Languages"><a href="#en">English</a><a href="#zh-cn" lang="zh-CN">简体中文</a></nav>
-<section id="en" lang="en"><h1>Posa Privacy Policy</h1>
-<h2>Scope</h2>
-<p>This policy applies to the Posa Android offline closed-test release, version 2.85.7. This release does not require a Posa account. Posa provides local 3D pose viewing, pose references and favorites.</p>
-<h2>Data stored on your device</h2>
-<p>Posa stores app preferences, agreement status, locally saved pose information and favorites on your device. If you import a compatible character file, Android grants access to the file you pick, and Posa may retain a local copy. If you export a pose image, Android saves a copy to the location you select.</p>
-<h2>Internet and data sharing</h2>
-<p>This offline build has no Internet permission and does not send app data to the developer, analytics services or AI providers. The online assistant, model configuration and online reporting features are unavailable in this build. Android&#39;s file picker and any app you choose to share a file with operate under their own policies.</p>
-<h2>Retention, deletion and help</h2>
-<p>Saved local records remain until you remove them, clear them in Privacy &amp; terms, clear the app&#39;s storage in Android settings, or uninstall the app. If you previously installed a build that supported online providers, Android&#39;s Clear storage also removes credentials retained in this app&#39;s storage. Delete exported copies at their destination. For a privacy question or request, contact <a href="mailto:linjiulinwu@gmail.com?subject=Posa%20Privacy">linjiulinwu@gmail.com</a>. Please do not include passwords or service keys.</p></section>
-<section id="zh-cn" lang="zh-CN"><h1>Posa 隐私政策</h1>
-<h2>适用范围</h2>
-<p>本政策适用于 Posa 安卓离线封闭测试版 2.85.7。使用本版本无需注册 Posa 账号。Posa 提供本地 3D 姿势查看、摄影姿势参考和收藏。</p>
-<h2>设备上保存的数据</h2>
-<p>Posa 在本机保存应用设置、协议状态、已保存的姿势资料和收藏。如果你导入兼容的角色文件，Android 会授权访问你选定的文件，Posa 可能保留一个本地副本。导出姿势图时，Android 将副本保存到你选定的位置。</p>
-<h2>网络与数据分享</h2>
-<p>此离线版本没有申请互联网权限，不会将应用数据发送给开发者、分析服务或 AI 服务商。本版本不提供在线助手、模型配置及在线举报。Android 文件选择器和你主动分享文件的接收应用按各自规则处理数据。</p>
-<h2>保留、删除与联系</h2>
-<p>本地记录会保留到你逐项删除、在「隐私与协议」中清理、在 Android 设置中清除应用存储，或卸载应用。如果你曾安装支持在线服务的版本，Android 的「清除存储」也会删除保存在应用存储里的凭据。已导出的副本请在保存位置删除。如需提出隐私问题或请求，请联系 <a href="mailto:linjiulinwu@gmail.com?subject=Posa%20Privacy">linjiulinwu@gmail.com</a>。请勿在邮件中发送密码或服务密钥。</p></section>
-</main>
-</body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Posa Privacy Policy</title><style>body{margin:0;background:#fbfbfc;color:#1f2530;font:1rem/1.65 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:44rem;margin:auto;padding:2rem 1.25rem 3rem}nav{display:flex;flex-wrap:wrap;gap:.6rem 1rem}h1{font-size:2rem;line-height:1.2}h2{font-size:1.25rem}a{color:#164c9b}section+section{border-top:1px solid #ccd3df;margin-top:3rem;padding-top:1rem}</style></head>
+<body><main><nav aria-label="Languages"><a lang="en" href="#en">English</a>
+<a lang="zh-CN" href="#zh-CN">简体中文</a>
+<a lang="zh-TW" href="#zh-TW">繁體中文</a>
+<a lang="ja" href="#ja">日本語</a>
+<a lang="es" href="#es">Español</a>
+<a lang="fr" href="#fr">Français</a>
+<a lang="ko" href="#ko">한국어</a>
+<a lang="de" href="#de">Deutsch</a>
+<a lang="pt-BR" href="#pt-BR">Português (BR)</a>
+<a lang="ru" href="#ru">Русский</a>
+<a lang="it" href="#it">Italiano</a></nav>
+<section id="en" lang="en">
+<h1>Posa Privacy Policy</h1>
+<p>Posa Android 2.85.9</p>
+<h2>On your device</h2>
+<p>Posa stores saved poses, favorites, settings, consent state and any enabled test records on your device. 3D poses and local reference-image analysis work on the device. Android grants access to the photos or files you select.</p>
+<h2>Optional online AI</h2>
+<p>To use online AI, configure your own service key and give consent for the recipient. Requests can send text, recent conversation, pose and tool context, selected images or files, and diagnostic details when needed for a feature. If you use online search or page retrieval, search terms or URLs can be sent to DeepSeek. Saved keys are protected with Android Keystore and are used to authenticate with the chosen service.</p>
+<h2>Deletion and contact</h2>
+<p>In Privacy &amp; terms, you can withdraw AI consent and clear local records. Delete a service key separately in Models &amp; services. Delete exported copies at their destination. For copies already received by a provider, its retention and deletion rules apply. Contact: <a href="mailto:linjiulinwu@gmail.com?subject=Posa%20Privacy">linjiulinwu@gmail.com</a></p>
+</section>
+<section id="zh-CN" lang="zh-CN">
+<h1>Posa 隐私政策</h1>
+<p>Posa Android 2.85.9</p>
+<h2>在设备上使用</h2>
+<p>Posa 在设备上保存姿势、收藏、设置、同意状态和已启用的测试记录。3D 姿势及本地参考图分析在设备上运行。Android 授权读取你选定的照片或文件。</p>
+<h2>可选的在线 AI</h2>
+<p>启用在线 AI 时，请配置自己的服务密钥，并同意向相应接收方发送数据。按功能需要，请求可包含文字、近期对话、姿势和工具上下文、选定的图片或文件，以及诊断信息。使用联网搜索或网页读取时，搜索词或网址可能发送给 DeepSeek。选择保存的密钥由 Android Keystore 保护，用于向对应服务验证请求。</p>
+<h2>删除与联系</h2>
+<p>你可以在「隐私与协议」撤回 AI 同意并清理本地记录。请在「模型与服务」单独清除服务密钥，并在保存位置删除已导出的副本。服务商已收到的数据按该服务商的留存和删除规则处理。联系邮箱：<a href="mailto:linjiulinwu@gmail.com?subject=Posa%20Privacy">linjiulinwu@gmail.com</a></p>
+</section>
+<section id="zh-TW" lang="zh-TW">
+<h1>Posa 隱私政策</h1>
+<p>Posa Android 2.85.9</p>
+<h2>在裝置上使用</h2>
+<p>Posa 在裝置上儲存姿勢、收藏、設定、同意狀態及已啟用的測試記錄。3D 姿勢及本機參考圖分析在裝置上執行。Android 授權讀取你選定的照片或檔案。</p>
+<h2>選用線上 AI</h2>
+<p>使用線上 AI 時，請設定自己的服務金鑰，並同意向接收方傳送資料。視功能需求，請求可能包含文字、近期對話、姿勢及工具資訊、選定的圖片或檔案，以及診斷資訊。使用網路搜尋或讀取網頁時，搜尋詞或網址可能傳送至 DeepSeek。儲存的金鑰受 Android Keystore 保護，用於向所選服務驗證請求。</p>
+<h2>刪除與聯絡</h2>
+<p>你可以在「隱私與協議」撤回 AI 同意或清除本機記錄，在「模型與服務」個別清除服務金鑰，並在儲存位置刪除匯出的副本。服務商已收到的資料，依其保留及刪除規則處理。聯絡信箱：<a href="mailto:linjiulinwu@gmail.com?subject=Posa%20Privacy">linjiulinwu@gmail.com</a></p>
+</section>
+<section id="ja" lang="ja">
+<h1>Posa プライバシーポリシー</h1>
+<p>Posa Android 2.85.9</p>
+<h2>端末内での利用</h2>
+<p>Posa は、保存したポーズ、お気に入り、設定、同意状況、有効にしたテスト記録を端末内に保存します。3D ポーズと参照画像のローカル分析は端末内で実行されます。写真やファイルは Android で選択したものにアクセスします。</p>
+<h2>任意のオンライン AI</h2>
+<p>オンライン AI を使用するには、自分のサービスキーを設定し、送信先へのデータ送信に同意します。機能に応じて、入力テキスト、最近の会話、ポーズやツールの情報、選択した画像やファイル、診断情報が送信される場合があります。ウェブ検索やページ取得を利用すると、検索語や URL が DeepSeek に送信される場合があります。保存したキーは Android Keystore で保護され、該当サービスの認証に使用されます。</p>
+<h2>削除とお問い合わせ</h2>
+<p>プライバシーと利用規約の画面で AI への同意を撤回し、端末内の記録を消去できます。サービスキーはモデルとサービスの設定で個別に削除してください。書き出したコピーは保存先で削除してください。提供先に届いたデータには、提供先の保存・削除方針が適用されます。連絡先：<a href="mailto:linjiulinwu@gmail.com?subject=Posa%20Privacy">linjiulinwu@gmail.com</a></p>
+</section>
+<section id="es" lang="es">
+<h1>Política de privacidad de Posa</h1>
+<p>Posa Android 2.85.9</p>
+<h2>Uso en el dispositivo</h2>
+<p>Posa almacena en el dispositivo las poses guardadas, los favoritos, los ajustes, el consentimiento y los registros de prueba activados. Las poses 3D y el análisis local de imágenes de referencia se procesan en el dispositivo. Android concede acceso a las fotos o archivos que selecciones.</p>
+<h2>IA en línea opcional</h2>
+<p>Para usar IA en línea, configura tu propia clave de servicio y da tu consentimiento para enviar datos al destinatario. Según la función, la solicitud puede incluir texto, conversaciones recientes, contexto de poses y herramientas, imágenes o archivos seleccionados y datos de diagnóstico. La búsqueda web o la recuperación de páginas puede enviar términos o URL a DeepSeek. Android Keystore protege las claves guardadas, que se usan para autenticar las solicitudes.</p>
+<h2>Eliminación y contacto</h2>
+<p>En los ajustes de privacidad puedes retirar el consentimiento para IA y borrar registros locales. Elimina las claves en los ajustes de modelos y servicios y las copias exportadas en el lugar donde se guardaron. El proveedor aplica sus propias reglas de conservación y eliminación a los datos recibidos. Contacto: <a href="mailto:linjiulinwu@gmail.com?subject=Posa%20Privacy">linjiulinwu@gmail.com</a></p>
+</section>
+<section id="fr" lang="fr">
+<h1>Politique de confidentialité de Posa</h1>
+<p>Posa Android 2.85.9</p>
+<h2>Utilisation sur l’appareil</h2>
+<p>Posa conserve sur l’appareil les poses enregistrées, les favoris, les réglages, le consentement et les journaux de test activés. Les poses 3D et l’analyse locale d’images de référence sont traitées sur l’appareil. Android accorde l’accès aux photos ou fichiers sélectionnés.</p>
+<h2>IA en ligne facultative</h2>
+<p>Pour utiliser l’IA en ligne, configurez votre propre clé de service et consentez à la transmission au destinataire. Selon la fonction, une requête peut inclure du texte, la conversation récente, le contexte des poses et outils, les images ou fichiers sélectionnés et des diagnostics. La recherche web ou la consultation de pages peut envoyer des termes ou des URL à DeepSeek. Android Keystore protège les clés enregistrées, utilisées pour l’authentification.</p>
+<h2>Suppression et contact</h2>
+<p>Vous pouvez retirer le consentement à l’IA et effacer les données locales depuis les paramètres de confidentialité. Supprimez séparément les clés dans les paramètres des modèles et services, ainsi que les copies exportées à leur emplacement. Le prestataire applique ses propres règles de conservation et de suppression aux données reçues. Contact : <a href="mailto:linjiulinwu@gmail.com?subject=Posa%20Privacy">linjiulinwu@gmail.com</a></p>
+</section>
+<section id="ko" lang="ko">
+<h1>Posa 개인정보 처리방침</h1>
+<p>Posa Android 2.85.9</p>
+<h2>기기에서 사용</h2>
+<p>Posa는 저장한 자세, 즐겨찾기, 설정, 동의 상태 및 활성화된 테스트 기록을 기기에 저장합니다. 3D 자세와 로컬 참고 이미지 분석은 기기에서 처리됩니다. Android가 사용자가 선택한 사진이나 파일에 대한 접근을 허용합니다.</p>
+<h2>선택형 온라인 AI</h2>
+<p>온라인 AI를 사용하려면 자신의 서비스 키를 설정하고 수신처로 데이터 전송에 동의하세요. 기능에 따라 텍스트, 최근 대화, 자세와 도구 정보, 선택한 이미지나 파일, 진단 정보가 전송될 수 있습니다. 웹 검색이나 페이지 가져오기 시 검색어 또는 URL이 DeepSeek로 전송될 수 있습니다. 저장한 키는 Android Keystore로 보호되며 해당 서비스 인증에 사용됩니다.</p>
+<h2>삭제 및 문의</h2>
+<p>개인정보 및 약관 화면에서 AI 동의를 철회하고 로컬 기록을 지울 수 있습니다. 서비스 키는 모델 및 서비스 설정에서 별도로 지우고, 내보낸 사본은 저장된 위치에서 삭제하세요. 이미 제공업체에 전달된 데이터는 해당 업체의 보관 및 삭제 정책을 따릅니다. 문의: <a href="mailto:linjiulinwu@gmail.com?subject=Posa%20Privacy">linjiulinwu@gmail.com</a></p>
+</section>
+<section id="de" lang="de">
+<h1>Posa-Datenschutzerklärung</h1>
+<p>Posa Android 2.85.9</p>
+<h2>Nutzung auf dem Gerät</h2>
+<p>Posa speichert Posen, Favoriten, Einstellungen, Einwilligungen und aktivierte Testaufzeichnungen lokal. 3D-Posen und die lokale Analyse eines Referenzbilds werden auf dem Gerät verarbeitet. Android gewährt Zugriff auf ausgewählte Fotos oder Dateien.</p>
+<h2>Optionale Online-KI</h2>
+<p>Für Online-KI richten Sie einen eigenen Dienstschlüssel ein und stimmen der Übermittlung an den jeweiligen Empfänger zu. Je nach Funktion können Texte, der jüngste Gesprächsverlauf, Posen- und Werkzeugkontext, ausgewählte Bilder oder Dateien sowie Diagnosedaten übertragen werden. Websuche und Seitenabruf können Suchbegriffe oder URLs an DeepSeek senden. Gespeicherte Schlüssel werden durch Android Keystore geschützt und zur Authentifizierung verwendet.</p>
+<h2>Löschung und Kontakt</h2>
+<p>Sie können die KI-Einwilligung widerrufen und lokale Daten in den Datenschutzeinstellungen löschen. Entfernen Sie Dienstschlüssel separat in den Modelleinstellungen und exportierte Kopien am Speicherort. Für beim Empfänger gespeicherte Daten gelten dessen Aufbewahrungs- und Löschregeln. Kontakt: <a href="mailto:linjiulinwu@gmail.com?subject=Posa%20Privacy">linjiulinwu@gmail.com</a></p>
+</section>
+<section id="pt-BR" lang="pt-BR">
+<h1>Política de Privacidade do Posa</h1>
+<p>Posa Android 2.85.9</p>
+<h2>Uso no dispositivo</h2>
+<p>O Posa salva no dispositivo poses, favoritos, configurações, consentimentos e registros de teste ativados. As poses 3D e a análise local de referências são processadas no dispositivo. O Android concede acesso às fotos ou arquivos escolhidos.</p>
+<h2>IA online opcional</h2>
+<p>Para usar a IA online, configure sua própria chave de serviço e consinta com o envio ao destinatário. Dependendo da função, a solicitação pode incluir texto, conversa recente, contexto da pose e das ferramentas, imagens ou arquivos selecionados e diagnósticos. A busca na web ou a leitura de páginas pode enviar termos ou URLs ao DeepSeek. O Android Keystore protege as chaves salvas, usadas para autenticar solicitações ao serviço.</p>
+<h2>Exclusão e contato</h2>
+<p>Você pode retirar o consentimento para IA e apagar registros locais nas configurações de privacidade. Exclua as chaves separadamente nas configurações de modelos e serviços e apague arquivos exportados no destino. O provedor define a retenção e exclusão dos dados que já recebeu. Contato: <a href="mailto:linjiulinwu@gmail.com?subject=Posa%20Privacy">linjiulinwu@gmail.com</a></p>
+</section>
+<section id="ru" lang="ru">
+<h1>Политика конфиденциальности Posa</h1>
+<p>Posa Android 2.85.9</p>
+<h2>Использование на устройстве</h2>
+<p>Posa хранит на устройстве сохранённые позы, избранное, настройки, состояние согласия и включённые тестовые записи. Трёхмерные позы и локальный анализ изображений выполняются на устройстве. Android предоставляет доступ к выбранным фотографиям или файлам.</p>
+<h2>Дополнительный онлайн-ИИ</h2>
+<p>Для онлайн-ИИ настройте собственный ключ сервиса и дайте согласие на передачу получателю. Запрос может включать текст, недавний разговор, контекст позы и инструментов, выбранные изображения или файлы и диагностические данные. Веб-поиск или получение страниц может передавать поисковые запросы и URL в DeepSeek. Android Keystore защищает сохранённые ключи, которые используются для аутентификации.</p>
+<h2>Удаление и контакты</h2>
+<p>В настройках конфиденциальности можно отозвать согласие на ИИ и удалить локальные записи. Ключи удаляются отдельно в настройках моделей и сервисов, экспортированные копии — по месту сохранения. Данные, уже полученные поставщиком, хранятся и удаляются по его правилам. Контакт: <a href="mailto:linjiulinwu@gmail.com?subject=Posa%20Privacy">linjiulinwu@gmail.com</a></p>
+</section>
+<section id="it" lang="it">
+<h1>Informativa sulla privacy di Posa</h1>
+<p>Posa Android 2.85.9</p>
+<h2>Uso sul dispositivo</h2>
+<p>Posa archivia sul dispositivo pose salvate, preferiti, impostazioni, consensi e registri di test abilitati. Le pose 3D e l’analisi locale delle immagini di riferimento avvengono sul dispositivo. Android concede l’accesso alle foto o ai file che selezioni.</p>
+<h2>IA online facoltativa</h2>
+<p>Per usare l’IA online, configura una tua chiave di servizio e acconsenti alla trasmissione al destinatario. A seconda della funzione, le richieste possono includere testo, conversazioni recenti, contesto di pose e strumenti, immagini o file selezionati e informazioni diagnostiche. La ricerca sul web o il recupero di pagine possono inviare termini o URL a DeepSeek. Le chiavi salvate sono protette da Android Keystore e usate per l’autenticazione.</p>
+<h2>Eliminazione e contatti</h2>
+<p>Nelle impostazioni di privacy puoi revocare il consenso all’IA e cancellare i dati locali. Elimina separatamente le chiavi nelle impostazioni dei modelli e dei servizi e le copie esportate nella destinazione scelta. Per i dati già ricevuti valgono le regole del fornitore. Contatti: <a href="mailto:linjiulinwu@gmail.com?subject=Posa%20Privacy">linjiulinwu@gmail.com</a></p>
+</section>
+</main></body></html>
